@@ -45,8 +45,8 @@ The behavior of `bnet` is controlled by the `launcher.json` file. This file defi
 Example `launcher.json` structure:
 ```json
 [
-  "WC3-inventory-ALT-QWASZX.exe",
-  "Battle.net.exe"
+  "Battle.net.exe",
+  "WC3-inventory-ALT-QWASZX.exe"  
 ]
 ```
 The `launcher.json` file should contain an array of strings, where each string is the name of an executable to be launched. The first executable in the array is considered the "main" application. Ensure these executables are accessible from the project's working directory or their full paths are provided.
