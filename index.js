@@ -44,7 +44,10 @@ class main {
                 // Use spawn to get a ChildProcess object for the actual application.
                 // Detached: true and stdio: 'ignore' prevent the child process from keeping the parent alive
                 // and avoid new console windows for GUI apps.
-                mainProcess = spawn(mainProgramName, [], {
+                let name = mainProgramName
+                let args = name.split(' ')
+                name = args.shift()
+                mainProcess = spawn(name, args, {
                     cwd: __dirname, // Set current working directory for the spawned process
                     detached: true,
                     stdio: 'ignore'
@@ -87,7 +90,10 @@ class main {
             dependencyProgramNames.forEach(depProgramName => {
                 console.log(`Launching dependency program: ${depProgramName}`);
                 try {
-                    const depProcess = spawn(depProgramName, [], {
+                    let name = depProgramName
+                    let args = name.split(' ')
+                    name = args.shift()
+                    const depProcess = spawn(name, args, {
                         cwd: __dirname, // Set current working directory for the spawned process
                         detached: true,
                         stdio: 'ignore'
